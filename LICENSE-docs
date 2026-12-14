@@ -1,0 +1,6 @@
+The documentation in this repository (README.md, docs/, data/README.md) is
+licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0). Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code (scripts/, modules/, external/, python/) is licensed under the MIT License (see LICENSE).
+Satellite and climate datasets used by the scripts keep their own licenses and terms of use.

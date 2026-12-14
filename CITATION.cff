@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these workshop materials, please cite them as below."
+title: "gee-water-resources-workshop: Google Earth Engine for water resources and environmental monitoring"
+type: software
+authors:
+  - given-names: "Farzad"
+    family-names: "Asgari"
+  - given-names: "Seyed Hossein"
+    family-names: "Mohajeri"
+version: "1.0"
+date-released: "2026-12-14"
+license: MIT
+repository-code: "https://github.com/farzadasgari/gee-water-resources-workshop"
+keywords:
+  - Google Earth Engine
+  - water resources
+  - surface water
+  - Sentinel-2
+  - lake area

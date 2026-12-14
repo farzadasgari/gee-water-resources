@@ -1,0 +1,26 @@
+# Exports from Earth Engine and other analysis outputs (keep the folder, not the files)
+outputs/*
+!outputs/.gitkeep
+
+# Raw or large data: document the source in data/README.md instead of committing it
+data/raw/
+*.tif
+*.tiff
+*.nc
+*.zip
+
+# ESA SNAP products
+*.dim
+*.data/
+*.SAFE/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
