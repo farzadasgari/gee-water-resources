@@ -1,4 +1,4 @@
-# gee-water-resources-workshop
+# Google Earth Engine Water Resources Workshop
 
 Google Earth Engine scripts for water resources and environmental monitoring, built around one case study: **Lake Oroville, California**. Each script is self-contained and covers one task: mapping water surface area, relative water-quality indices, extracting meteorological data, comparing elevation data with bathymetry, and exporting results. The scripts are written so they can be reused for any other lake or reservoir.
 
