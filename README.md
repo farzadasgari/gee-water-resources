@@ -8,10 +8,10 @@ Google Earth Engine scripts for water resources and environmental monitoring, bu
 Code is released under the MIT License (`LICENSE`); documentation under CC BY 4.0 (`LICENSE-docs`). Each dataset keeps its own license and terms of use, listed on its Earth Engine catalog page. To cite this repository, use `CITATION.cff`.
 
 
-### Contact
+## Contact
 For any inquiries, please contact:
-- std_farzad.asgari@khu.ac.ir
 - khufarzadasgari@gmail.com
+- std_farzad.asgari@khu.ac.ir
 
 
 ### Links

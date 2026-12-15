@@ -1,3 +1,5 @@
+// https://code.earthengine.google.com/37fa71721241de64909288afba2916ae
+
 var LAKE_POINT = ee.Geometry.Point([-121.4686, 39.5663]);
 var SEARCH_RADIUS_M = 35000;
 
