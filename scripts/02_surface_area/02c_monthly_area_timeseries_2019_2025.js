@@ -1,24 +1,25 @@
-// https://code.earthengine.google.com/3d6eb73fe8cd974699e8364cac5b60cd
-
-var aoi = ee.Geometry.Polygon([[
-  [-121.505, 39.515], [-121.470, 39.505], [-121.420, 39.505],
-  [-121.220, 39.600], [-121.220, 39.880], [-121.680, 39.880],
-  [-121.680, 39.620], [-121.550, 39.570], [-121.505, 39.515]
-]]);
-
 var LAKE_POINT = ee.Geometry.Point([-121.4686, 39.5663]);
-Map.centerObject(aoi, 10);
-Map.addLayer(aoi, {color: 'red'}, 'AOI', true, 0.25);
+var SEARCH_RADIUS_M = 35000;
+
+var searchBox = LAKE_POINT.buffer(SEARCH_RADIUS_M).bounds();
+var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
+  .select('max_extent').eq(1).selfMask();
+var lakePoly = everWater.reduceToVectors({
+    geometry: searchBox, scale: 30, geometryType: 'polygon',
+    eightConnected: true, maxPixels: 1e10
+  })
+  .filterBounds(LAKE_POINT)
+  .geometry();
+var aoi = lakePoly.bounds().buffer(1000).bounds();
+
+Map.centerObject(aoi);
+Map.addLayer(aoi, {color: 'red'}, 'AOI (lake bounds + 1 km)', true, 0.2);
+Map.addLayer(lakePoly, {color: '00ffff'}, 'Lake outline (JRC max extent)');
 Map.addLayer(LAKE_POINT, {color: 'yellow'}, 'Lake point');
 
-var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
-  .select('max_extent').unmask(0).eq(1).selfMask()
-  .reproject({crs: 'EPSG:32610', scale: 30});
-var bigObjects = everWater
-  .connectedPixelCount({maxSize: 1024, eightConnected: true}).gte(1024);
-var lakeZone = everWater.updateMask(bigObjects).unmask(0)
+var lakeZone = ee.Image(1).clip(lakePoly).unmask(0)
   .focalMax({radius: 90, units: 'meters'}).selfMask().clip(aoi);
-Map.addLayer(lakeZone, {palette: ['ffd27f']}, 'Lake zone (JRC max extent + 90 m)', false);
+Map.addLayer(lakeZone, {palette: ['ffd27f']}, 'Lake zone (outline + 90 m)', false);
 
 var S2  = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED');
 var CSP = ee.ImageCollection('GOOGLE/CLOUD_SCORE_PLUS/V1/S2_HARMONIZED');

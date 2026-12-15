@@ -1,12 +1,22 @@
-// https://code.earthengine.google.com/1436fcf5bd947124f337da4b23accdbf
-
-var aoi = ee.Geometry.Polygon([[
-  [-121.505, 39.515], [-121.470, 39.505], [-121.420, 39.505],
-  [-121.220, 39.600], [-121.220, 39.880], [-121.680, 39.880],
-  [-121.680, 39.620], [-121.550, 39.570], [-121.505, 39.515]
-]]);
+// https://code.earthengine.google.com/df8bf34d3bb9c606b73625615a11ac7a
 
 var LAKE_POINT = ee.Geometry.Point([-121.4686, 39.5663]);
-Map.centerObject(aoi, 10);
-Map.addLayer(aoi, {color: 'red'}, 'AOI', true, 0.25);
+var SEARCH_RADIUS_M = 35000;
+
+var searchBox = LAKE_POINT.buffer(SEARCH_RADIUS_M).bounds();
+var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
+  .select('max_extent').eq(1).selfMask();
+var lakePoly = everWater.reduceToVectors({
+    geometry: searchBox, scale: 30, geometryType: 'polygon',
+    eightConnected: true, maxPixels: 1e10
+  })
+  .filterBounds(LAKE_POINT)
+  .geometry();
+var aoi = lakePoly.bounds().buffer(1000).bounds();
+
+Map.centerObject(aoi);
+Map.addLayer(aoi, {color: 'red'}, 'AOI (lake bounds + 1 km)', true, 0.2);
+Map.addLayer(lakePoly, {color: '00ffff'}, 'Lake outline (JRC max extent)');
 Map.addLayer(LAKE_POINT, {color: 'yellow'}, 'Lake point');
+
+print('Lake outline area (km2):', lakePoly.area(30).divide(1e6));

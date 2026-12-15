@@ -1,4 +1,4 @@
-// https://code.earthengine.google.com/5731eb912d2ef90c512c6420866b6101
+// https://code.earthengine.google.com/62893b45e9bf278357665f3ba13ddccf
 
 var point = ee.Geometry.Point([-121.4686, 39.5663]);
 
@@ -7,7 +7,7 @@ var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
   .filterDate('2023-06-01', '2023-06-30')
   .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 20));
 
-print('Number of images:', s2.size()); 
+print('Number of images:', s2.size());
 
 var img = s2.sort('CLOUDY_PIXEL_PERCENTAGE').first();
 print('Least cloudy scene:', img);

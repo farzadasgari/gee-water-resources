@@ -1,19 +1,23 @@
-// https://code.earthengine.google.com/df7f16189f0a83e2e89d7c4c4c567d22
-
-exports.aoi = ee.Geometry.Polygon([[
-  [-121.505, 39.515], [-121.470, 39.505], [-121.420, 39.505],
-  [-121.220, 39.600], [-121.220, 39.880], [-121.680, 39.880],
-  [-121.680, 39.620], [-121.550, 39.570], [-121.505, 39.515]
-]]);
+// https://code.earthengine.google.com/53d638a6483617ecc75506f80394a7ca
 
 exports.lakePoint = ee.Geometry.Point([-121.4686, 39.5663]);
 
-exports.lakeZone = function (region) {
-  var everWater = ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
-    .select('max_extent').unmask(0).eq(1).selfMask()
-    .reproject({crs: 'EPSG:32610', scale: 30});
-  var big = everWater.connectedPixelCount({maxSize: 1024, eightConnected: true}).gte(1024);
-  return everWater.updateMask(big).unmask(0)
+exports.lakeOutline = function (point, searchRadiusM) {
+  var box = point.buffer(searchRadiusM || 35000).bounds();
+  return ee.Image('JRC/GSW1_4/GlobalSurfaceWater')
+    .select('max_extent').eq(1).selfMask()
+    .reduceToVectors({geometry: box, scale: 30, geometryType: 'polygon',
+                      eightConnected: true, maxPixels: 1e10})
+    .filterBounds(point)
+    .geometry();
+};
+
+exports.aoiFromOutline = function (outline) {
+  return outline.bounds().buffer(1000).bounds();
+};
+
+exports.lakeZone = function (outline, region) {
+  return ee.Image(1).clip(outline).unmask(0)
     .focalMax({radius: 90, units: 'meters'}).selfMask().clip(region);
 };
 
